@@ -15,6 +15,7 @@
     "ffmpeg": "ffmpeg",
     "ffprobe": "ffprobe",
     "whisper_model": "D:/APPS/whisper-large-v3-turbo",
+    "rvm_model": "D:/APPS/models/rvm_mobilenetv3_fp32.onnx",
     "whisper_initial_prompt": "专有名词、嘉宾姓名、核心高频术语，用中文标点分隔。",
     "protected_read_only_dirs": [
       "A机位",
@@ -113,9 +114,19 @@
     "intro_min_gain": 1.15,
     "climax_min_gain": 0.56
   },
+  "visual_style": {
+    "letterbox_top_px": 84,
+    "letterbox_bottom_px": 108,
+    "full_bleed_segments": ["INTRO_2026", "END_CARD"],
+    "bw_chapter_transitions": true,
+    "behind_person_text": true,
+    "light_leak_transitions": true,
+    "ending_mode": "vo_and_card"
+  },
   "qc": {
     "target_lufs": -14.0,
     "lufs_tolerance": 1.0,
+    "target_asl_max": 3.0,
     "expect_width": 1920,
     "expect_height": 1080,
     "expect_fps": 25,

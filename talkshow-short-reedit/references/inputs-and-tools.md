@@ -22,9 +22,10 @@
 
 ### 1. 基础运行环境（推荐与系统盘隔离安装）
 - **Python 3.11+** 配合项目独立虚拟环境 `.venv`：
-  - 核心库：`numpy`、`pillow`、`scipy`（用于 `distance_transform_edt` 和滤波器合成）。
+  - 核心库：`numpy`、`pillow`、`scipy`（用于 `distance_transform_edt` 和滤波器合成）、`onnxruntime`（人像抠像）。
   - 语音对齐：`faster-whisper`、`ctranslate2`。
   - 旁白合成：`edge-tts`。
+  - 人像前景抠像模型：下载官方 `rvm_mobilenetv3_fp32.onnx`（约 14 MB）至本地目录（如 `D:\APPS\models\rvm_mobilenetv3_fp32.onnx`），配合 `scripts/person_matting.py` 在多进程 NVENC 渲染时默认走低显存 `CPUExecutionProvider` 避免显存抢占。
 - **FFmpeg Full Build（8.x / 9.x+）**：必须包含以下滤镜/编码器：
   - `vidstabdetect` / `vidstabtransform`（二遍平滑防抖）
   - `h264_nvenc`（RTX GPU 硬件编码，无 N 卡时可改用 `libx264`）
@@ -59,6 +60,7 @@
    ```
    禁止使用会缺字出豆腐块的旧字库（如特定裁剪版黑体）。
 
-### 3. 图像采集与 AI 生图分工
-- **真实人物/知名历史赛事（必须实拍高清图）**：优先权威体育摄影图库或无水印实拍原图，裁除四周角标后缩放到 `1920×1080`。严禁 AI 伪造著名运动员正脸与历史赛场新闻照。
+### 3. 空镜全景编目与图像采集分工
+- **空镜批量编目**：正式建时间轴前，先用 `scripts/catalog_broll.py` 扫描 `空镜/` 生成全片 5×5 带文件名与时长的缩略表（`broll_00.jpg...`），快速标记观众反应特写、嘉宾倾听交互、全景俯拍与监视器镜头，支撑 `ASL <= 3.0s` 的高频切镜节奏。
+- **真实人物/知名历史赛事（必须实拍录像或高清图）**：若有现场或版权赛事录像片段优先采用动态视频；仅在静图补位时采用权威高清实拍原图并裁除角标。严禁 AI 伪造著名运动员正脸与历史赛场新闻照。
 - **抽象隐喻/氛围过渡（使用 `image-generator`）**：通过精确正反向提示词生成 16:9 纪实风格图像，明确禁止文字、LOGO、水印以及与核心话题无关的其他领域物品/运动器械，生成后一律先用 `read_file` 人工视觉实审再入库。

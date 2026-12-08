@@ -76,6 +76,22 @@ def check_ffprobe(ffprobe: str, video: pathlib.Path, qc_cfg: dict, proj_cfg: dic
     return summary
 
 
+def check_pacing_asl(ffmpeg: str, video: pathlib.Path, duration: float, qc_cfg: dict) -> tuple[int, float]:
+    proc = subprocess.run(
+        [ffmpeg, "-i", str(video), "-vf", "scdet=t=12", "-f", "null", "NUL"],
+        capture_output=True, text=True, check=True,
+    )
+    cuts = re.findall(r"lavfi\.scd\.time:\s*[\d.]+", proc.stderr)
+    shots = len(cuts) + 1
+    asl = duration / max(1, shots)
+    max_asl = qc_cfg.get("target_asl_max")
+    status = "PASS"
+    if max_asl is not None and asl > float(max_asl):
+        status = f"WARN (ASL {asl:.2f}s > target_asl_max {float(max_asl):.2f}s)"
+    print(f"[Gate 1b {status}] scene_cuts={len(cuts)}, shots={shots}, ASL={asl:.2f}s")
+    return len(cuts), asl
+
+
 def check_ebur128(ffmpeg: str, video: pathlib.Path, target_lufs: float, tol: float) -> tuple[float, float]:
     proc = subprocess.run(
         [ffmpeg, "-nostats", "-i", str(video), "-af", "ebur128", "-f", "null", "NUL"],
@@ -143,6 +159,7 @@ def main() -> int:
     parser.add_argument("--video", required=True, help="Path to rendered master MP4")
     parser.add_argument("--frames-dir", default=None, help="Output dir for QC frames (default: <work_dir>/qc_frames)")
     parser.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
+    parser.add_argument("--skip-asl", action="store_true")
     parser.add_argument("--skip-frames", action="store_true")
     parser.add_argument("--skip-whisper", action="store_true")
     parser.add_argument("--skip-protected", action="store_true")
@@ -159,7 +176,9 @@ def main() -> int:
     ffmpeg = paths.get("ffmpeg", "ffmpeg")
     ffprobe = paths.get("ffprobe", "ffprobe")
 
-    check_ffprobe(ffprobe, video, qc_cfg, proj)
+    summary = check_ffprobe(ffprobe, video, qc_cfg, proj)
+    if not args.skip_asl:
+        check_pacing_asl(ffmpeg, video, summary["duration"], qc_cfg)
     check_ebur128(ffmpeg, video, float(qc_cfg.get("target_lufs", proj.get("target_lufs", -14.0))), float(qc_cfg.get("lufs_tolerance", 1.0)))
 
     if not args.skip_frames:

@@ -25,9 +25,9 @@
 
 ## 访谈圆桌短视频二创制作
 
-`talkshow-short-reedit` 用于把多机位访谈、圆桌对谈、体育评述或深度播客原片精剪为高密度的 3 分钟主推短片或爆点切片，也支持按截图或时间点局部返修既有成片。它指导智能体明确原始输入与只读红线、执行合规前置过滤与逐词对齐、制作特征开篇转场与纯黑体极简大字、完成空镜防抖与 S-Log 还原、防重复与防跑题配图审核、`-14 LUFS` 多情绪混音，并输出经过五重验收的 MP4 和成片剪辑脚本。
+`talkshow-short-reedit` 用于把多机位访谈、圆桌对谈、体育评述或深度播客原片精剪为高密度的 3 分钟主推短片或爆点切片，也支持按截图或时间点局部返修既有成片。它指导智能体明确原始输入与只读红线、编目反应空镜实现 `2.4–3.0s` 紧凑切镜节奏（ASL）、执行合规过滤与逐词对齐、制作黑白抽色篇章桥段、ONNX 人像抠像分列压字、暖色漏光与电影遮幅字幕，并完成 `-14 LUFS` 混音及五重验收。
 
-随包工具脚本使用 **Python 3.11+ 和 FFmpeg Full Build**（支持 `h264_nvenc`、`libvidstab`、`loudnorm`），原声逐词定位使用 **faster-whisper**（推荐 ModelScope 离线 `whisper-large-v3-turbo`），过渡旁白可选 **edge-tts**，插图采用 **实拍高清图 + `image-generator`**，字体采用可变粗黑体 `NotoSansSC-VF.ttf`。具体输入清单、规范及脚本见 [技能说明](talkshow-short-reedit/README.md) 和 [SKILL.md](talkshow-short-reedit/SKILL.md)。
+随包工具脚本使用 **Python 3.11+ 和 FFmpeg Full Build**（支持 `h264_nvenc`、`libvidstab`、`loudnorm`），人像前景抠像使用 **onnxruntime + Robust Video Matting**（`rvm_mobilenetv3_fp32.onnx`），原声逐词定位使用 **faster-whisper**（推荐 ModelScope 离线 `whisper-large-v3-turbo`），过渡旁白可选 **edge-tts**，插图采用 **实拍高清图 + `image-generator`**，字体采用可变粗黑体 `NotoSansSC-VF.ttf`。具体输入清单、规范及脚本见 [技能说明](talkshow-short-reedit/README.md) 和 [SKILL.md](talkshow-short-reedit/SKILL.md)。
 
 ### 给智能体的安装提示词（`talkshow-short-reedit`）
 
