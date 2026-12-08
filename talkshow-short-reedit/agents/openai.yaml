@@ -1,0 +1,4 @@
+interface:
+  display_name: "访谈圆桌短视频二创制作"
+  short_description: "按脚本与多机位原片制作高质感访谈二创短片，统一纯黑体字幕动效、防抖调色、零重复配图与广电级混音验收"
+  default_prompt: "用 $talkshow-short-reedit 根据我的多机位原片目录、目标脚本与合规红线制作或返修访谈二创短视频，并交付验收过的 MP4 和剪辑脚本。"

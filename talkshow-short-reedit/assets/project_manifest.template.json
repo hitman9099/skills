@@ -1,0 +1,141 @@
+{
+  "project": {
+    "name": "节目名称_3分钟主推版",
+    "fps": 25,
+    "width": 1920,
+    "height": 1080,
+    "target_duration_min": 170.0,
+    "target_duration_max": 195.0,
+    "target_lufs": -14.0,
+    "font_path": "C:/Windows/Fonts/NotoSansSC-VF.ttf"
+  },
+  "paths": {
+    "project_root": "d:/Projects/示例项目",
+    "work_dir": "d:/Projects/示例项目/build/work",
+    "ffmpeg": "ffmpeg",
+    "ffprobe": "ffprobe",
+    "whisper_model": "D:/APPS/whisper-large-v3-turbo",
+    "whisper_initial_prompt": "专有名词、嘉宾姓名、核心高频术语，用中文标点分隔。",
+    "protected_read_only_dirs": [
+      "A机位",
+      "B机位",
+      "C机位",
+      "空镜",
+      "交接参考资料"
+    ],
+    "raw_cams": {
+      "main": {
+        "dir": "C机位",
+        "audio_stream": "0:a:1"
+      },
+      "alt_slog3": {
+        "dir": "B机位",
+        "time_offset_sec": 765.045,
+        "lut_filter": "curves=r='0/0 0.16/0.04 0.45/0.46 0.76/0.86 1/1':g='0/0 0.16/0.04 0.45/0.46 0.76/0.86 1/1':b='0/0 0.16/0.045 0.45/0.46 0.76/0.85 1/1',eq=saturation=1.65:contrast=1.08:brightness=-0.01"
+      },
+      "broll": {
+        "dir": "空镜"
+      }
+    }
+  },
+  "speakers": {
+    "嘉宾A": "嘉宾A · 头衔说明",
+    "嘉宾B": "嘉宾B · 头衔说明"
+  },
+  "compliance_redlines": {
+    "forbidden_windows": [
+      {
+        "dir": "C机位",
+        "file": "示例_06.MP4",
+        "forbidden_start": 597.64,
+        "forbidden_end": 620.0,
+        "reason": "敏感言论/禁止采用片段，含严格上限边界"
+      },
+      {
+        "dir": "C机位",
+        "file": "示例_07.MP4",
+        "forbidden_start": 726.0,
+        "forbidden_end": 730.0,
+        "reason": "粗口脏话片段必须跳过"
+      }
+    ],
+    "attribution_overrides": {
+      "OV_END_2": "嘉宾A"
+    }
+  },
+  "alignment_windows": [
+    {
+      "key": "H1_HOOK",
+      "cam_dir": "C机位",
+      "file": "示例_05.MP4",
+      "start": 776.5,
+      "dur": 5.5
+    }
+  ],
+  "stabilize_clips": [
+    {
+      "id": "BROLL_01",
+      "src_rel": "空镜/BROLL_01.MP4",
+      "max_dur": null,
+      "crop": null
+    },
+    {
+      "id": "BROLL_CROP",
+      "src_rel": "空镜/BROLL_CROP.MP4",
+      "max_dur": null,
+      "crop": "1392:783:528:130"
+    }
+  ],
+  "bgm_cues": [
+    {
+      "t_start": 0.0,
+      "t_end": 16.0,
+      "file": "Impact_Prelude.mp3",
+      "offset_sec": 42.0,
+      "base_gain": 0.36,
+      "fade_in": 0.35,
+      "fade_out": 0.6
+    },
+    {
+      "t_start": 15.7,
+      "t_end": 64.6,
+      "file": "Dark_Times.mp3",
+      "offset_sec": 10.0,
+      "base_gain": 0.34,
+      "fade_in": 0.7,
+      "fade_out": 0.8
+    }
+  ],
+  "ducking": {
+    "window_sec": 0.4,
+    "speech_attenuation": 0.6,
+    "intro_boost_until_sec": 3.4,
+    "intro_min_gain": 1.15,
+    "climax_min_gain": 0.56
+  },
+  "qc": {
+    "target_lufs": -14.0,
+    "lufs_tolerance": 1.0,
+    "expect_width": 1920,
+    "expect_height": 1080,
+    "expect_fps": 25,
+    "keyframe_timestamps": [
+      0.2,
+      2.6,
+      3.32,
+      7.6,
+      10.5,
+      15.2,
+      21.5,
+      66.5,
+      86.5
+    ],
+    "boundary_audit_windows": [
+      {
+        "label": "hook_intro",
+        "start": 0.0,
+        "dur": 16.0
+      }
+    ]
+  }
+}
